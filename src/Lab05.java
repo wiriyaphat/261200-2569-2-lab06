@@ -22,7 +22,6 @@ class Character {
     List<Skill> skillList = new ArrayList<>();
     double respawnCost = 50.0;
 
-
     int getLevel(){
         return Level;
     }

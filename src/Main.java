@@ -124,6 +124,7 @@ public class Main {
                 gotDrop = true;
             }
         }
+
         IO.println("Total MaxMana after Rune drop test: " + hero.getTotalMaxMana());
     }
 }
