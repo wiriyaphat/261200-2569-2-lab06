@@ -76,6 +76,7 @@ class Character {
         this.Speed = Speed;
     }
 
+
     public Character(String name) {
         this.name = name;
         this.Level = 1;

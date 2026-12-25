@@ -97,7 +97,7 @@ public class Main {
 
 
         IO.println("");
-        IO.println("\n=== TEST 7: KingSlime Rare Rune Drop & Swap Prompt ===");
+        IO.println("=== TEST 7: KingSlime Rare Rune Drop & Swap Prompt ===");
 
         // get hero Ready!
         hero.Coin = 500;
