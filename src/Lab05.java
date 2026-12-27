@@ -22,66 +22,165 @@ class Character {
     List<Skill> skillList = new ArrayList<>();
     double respawnCost = 50.0;
 
+    /**
+     * คืนค่าระดับเลเวลปัจจุบันของตัวละคร
+     *
+     * @requires -
+     * @return ค่า {@code this.Level} ปัจจุบัน
+     */
     int getLevel(){
         return Level;
     }
 
+    /**
+     * คืนค่าพลังชีวิตสูงสุดพื้นฐานของตัวละคร
+     *
+     * @requires -
+     * @return ค่า {@code this.maxHp}
+     */
     double getMaxHp() {
         return maxHp;
     }
 
+    /**
+     * คืนค่ามานาสูงสุดพื้นฐานของตัวละคร (ไม่รวมโบนัสจากเครื่องประดับ)
+     *
+     * @requires -
+     * @return ค่า {@code this.maxMana}
+     */
     double getMaxMana() {
         return maxMana;
     }
 
+    /**
+     * คืนค่าพลังชีวิตปัจจุบันของตัวละคร
+     *
+     * @requires -
+     * @return ค่า {@code this.HP} ปัจจุบัน
+     */
     double getHP() {
         return HP;
     }
 
+    /**
+     * คืนค่ามานาปัจจุบันของตัวละคร
+     *
+     * @requires -
+     * @return ค่า {@code this.Mana} ปัจจุบัน
+     */
     double getMana() {
         return Mana;
     }
 
+    /**
+     * คืนค่าพลังโจมตีพื้นฐานของตัวละคร (ไม่รวมโบนัสจากเครื่องประดับ)
+     *
+     * @requires -
+     * @return ค่า {@code this.Atk}
+     */
     double getAtk() {
         return Atk;
     }
 
+    /**
+     * คืนค่าพลังป้องกันพื้นฐานของตัวละคร (ไม่รวมโบนัสจากเครื่องประดับ)
+     *
+     * @requires -
+     * @return ค่า {@code this.Def}
+     */
     double getDef() {
         return Def;
     }
 
+    /**
+     * คืนค่าความเร็วพื้นฐานของตัวละคร (ไม่รวมโบนัสจากเครื่องประดับ)
+     *
+     * @requires -
+     * @return ค่า {@code this.Speed}
+     */
     double getSpeed() {
         return Speed;
     }
 
+    /**
+     * กำหนดค่าพลังชีวิตสูงสุดพื้นฐานและตั้งค่าพลังชีวิตปัจจุบันให้เต็ม
+     *
+     * @param maxHp ค่าพลังชีวิตสูงสุดใหม่
+     * @requires {@code maxHp > 0}
+     * @effects ตั้งค่า {@code this.maxHp = maxHp} และ {@code this.HP = maxHp}
+     */
     void setMaxHp(double maxHp) {
         this.maxHp = maxHp;
         this.HP = maxHp;
     }
 
+    /**
+     * กำหนดค่ามานาสูงสุดพื้นฐานและตั้งค่ามานาปัจจุบันให้เต็ม
+     *
+     * @param maxMana ค่ามานาสูงสุดใหม่
+     * @requires {@code maxMana >= 0}
+     * @effects ตั้งค่า {@code this.maxMana = maxMana} และ {@code this.Mana = maxMana}
+     */
     void setMaxMana(double maxMana) {
         this.maxMana = maxMana;
         this.Mana = maxMana;
     }
 
+    /**
+     * กำหนดค่าพลังโจมตีพื้นฐานของตัวละคร
+     *
+     * @param Atk ค่าพลังโจมตีใหม่
+     * @requires {@code Atk >= 0}
+     * @effects ตั้งค่า {@code this.Atk = Atk}
+     */
     void setAtk(double Atk) {
         this.Atk = Atk;
     }
 
+    /**
+     * กำหนดค่าพลังป้องกันพื้นฐานของตัวละคร
+     *
+     * @param Def ค่าพลังป้องกันใหม่
+     * @requires {@code Def >= 0}
+     * @effects ตั้งค่า {@code this.Def = Def}
+     */
     void setDef(double Def) {
         this.Def = Def;
     }
 
+    /**
+     * กำหนดค่าความเร็วพื้นฐานของตัวละคร
+     *
+     * @param Speed ค่าความเร็วใหม่
+     * @requires {@code Speed >= 0}
+     * @effects ตั้งค่า {@code this.Speed = Speed}
+     */
     void setSpeed(double Speed) {
         this.Speed = Speed;
     }
 
-
+    /**
+     * สร้างตัวละครใหม่ด้วยชื่อที่ระบุและตั้งค่าเลเวลเริ่มต้นเป็น 1
+     *
+     * @param name ชื่อของตัวละคร
+     * @requires {@code name != null && !name.isBlank()}
+     * @effects กำหนด {@code this.name = name} และ {@code this.Level = 1}
+     */
     public Character(String name) {
         this.name = name;
         this.Level = 1;
     }
 
+    /**
+     * กำหนดอาชีพใหม่ให้กับตัวละครและอัปเดตค่าสถานะพื้นฐานรวมถึงรายการสกิลตามอาชีพนั้น
+     *
+     * @param newJob อาชีพใหม่ที่ต้องการกำหนดให้ตัวละคร
+     * @requires {@code newJob != null} (หากเป็น {@code null} จะไม่มีการเปลี่ยนแปลงค่าสถานะหรือสกิล)
+     * @effects ปรับปรุง {@code this.currentJob} เป็น {@code newJob},
+     *          รีเซ็ตค่าสถานะพื้นฐาน ({@code maxHp}, {@code maxMana}, {@code Atk}, {@code Def}, {@code Speed})
+     *          รวมถึง {@code HP} และ {@code Mana} ตามที่ {@code newJob.setStats(this)} กำหนด
+     *          และแทนที่ {@code this.skillList} ด้วยรายการสกิลจาก {@code newJob.setSkills()}
+     */
     void setCurrentJob(Jobs newJob) {
         this.currentJob = newJob;
         if (this.currentJob != null) {
@@ -90,6 +189,14 @@ class Character {
         }
     }
 
+    /**
+     * สวมใส่เครื่องประดับชิ้นใหม่ให้กับตัวละคร โดยป้องกันการใส่ประเภทซ้ำ (Ring, Boots, Rune)
+     *
+     * @param newAcc เครื่องประดับที่ต้องการสวมใส่
+     * @requires {@code newAcc != null} และตัวละครยังไม่มีเครื่องประดับประเภทเดียวกับ {@code newAcc} ใน {@code this.Acc}
+     * @effects หากตรงเงื่อนไข จะเพิ่ม {@code newAcc} เข้าไปยัง {@code this.Acc} และแสดงข้อความยืนยันทางหน้าจอ;
+     *          มิฉะนั้นจะไม่เปลี่ยนแปลง {@code this.Acc}
+     */
     void equippedAccessory(Accessory newAcc) {
         if (newAcc == null) {
             return;
@@ -112,13 +219,25 @@ class Character {
         IO.println(name + " equip " + newAcc.getName());
     }
 
+    /**
+     * ถอดเครื่องประดับที่ระบุออกจากตัวละคร
+     *
+     * @param currAcc เครื่องประดับที่ต้องการถอด
+     * @requires {@code currAcc != null}
+     * @effects หากพบ {@code currAcc} ใน {@code this.Acc} จะลบออกและแสดงข้อความยืนยันทางหน้าจอ
+     */
     void unequipAccessory(Accessory currAcc) {
         if (Acc.remove(currAcc)) {
             IO.println(name + " unequip " + currAcc.getName());
         }
     }
 
-
+    /**
+     * คำนวณพลังโจมตีรวมของตัวละครจากค่าพื้นฐานบวกโบนัสของเครื่องประดับทั้งหมดที่สวมใส่
+     *
+     * @requires สมาชิกใน {@code this.Acc} ไม่เป็น {@code null}
+     * @return ผลรวมของ {@code this.Atk} กับ {@code item.getBonusAtk()} ของทุกชิ้นใน {@code this.Acc}
+     */
     double getTotalAtk() {
         double total = this.Atk;
         for (Accessory item : Acc) {
@@ -127,6 +246,12 @@ class Character {
         return total;
     }
 
+    /**
+     * คำนวณพลังป้องกันรวมของตัวละครจากค่าพื้นฐานบวกโบนัสของเครื่องประดับทั้งหมดที่สวมใส่
+     *
+     * @requires สมาชิกใน {@code this.Acc} ไม่เป็น {@code null}
+     * @return ผลรวมของ {@code this.Def} กับ {@code item.getBonusDef()} ของทุกชิ้นใน {@code this.Acc}
+     */
     double getTotalDef() {
         double total = this.Def;
         for (Accessory item : Acc) {
@@ -135,6 +260,12 @@ class Character {
         return total;
     }
 
+    /**
+     * คำนวณความเร็วรวมของตัวละครจากค่าพื้นฐานบวกโบนัสของเครื่องประดับทั้งหมดที่สวมใส่
+     *
+     * @requires สมาชิกใน {@code this.Acc} ไม่เป็น {@code null}
+     * @return ผลรวมของ {@code this.Speed} กับ {@code item.getBonusSpeed()} ของทุกชิ้นใน {@code this.Acc}
+     */
     double getTotalSpeed() {
         double total = this.Speed;
         for (Accessory item : Acc) {
@@ -143,6 +274,12 @@ class Character {
         return total;
     }
 
+    /**
+     * คำนวณมานาสูงสุดรวมของตัวละครจากค่าพื้นฐานบวกโบนัสของเครื่องประดับทั้งหมดที่สวมใส่
+     *
+     * @requires สมาชิกใน {@code this.Acc} ไม่เป็น {@code null}
+     * @return ผลรวมของ {@code this.maxMana} กับ {@code item.getBonusMana()} ของทุกชิ้นใน {@code this.Acc}
+     */
     double getTotalMaxMana() {
         double total = this.maxMana;
         for (Accessory item : Acc) {
@@ -151,6 +288,13 @@ class Character {
         return total;
     }
 
+    /**
+     * เพิ่มมอนสเตอร์หนึ่งตัวเข้าไปใน {@code this.monsterList}
+     *
+     * @param monster มอนสเตอร์ที่ตัวละครพบ
+     * @requires {@code monster != null}
+     * @effects เพิ่ม {@code monster} ต่อท้ายลงใน {@code this.monsterList} และแสดงข้อความแจ้งเตือนทางหน้าจอ
+     */
     void encounterMonster(Monster monster) { // single
         if (monster != null) {
             monsterList.add(monster);
@@ -159,12 +303,25 @@ class Character {
         }
     }
 
+    /**
+     * เพิ่มรายการมอนสเตอร์ที่พบทั้งหมดเข้าไปใน {@code this.monsterList}
+     *
+     * @param monsters รายการมอนสเตอร์ที่เป็น subtype ของ {@code Monster}
+     * @requires {@code monsters != null} และสมาชิกภายในไม่เป็น {@code null}
+     * @effects เพิ่มสมาชิกทุกตัวจาก {@code monsters} ต่อท้ายลงใน {@code this.monsterList}
+     */
     void encounterMonsters(List<? extends Monster> monsters) { // multi
         if (monsters != null) {
             monsterList.addAll(monsters);
         }
     }
 
+    /**
+     * ค้นหาเครื่องประดับประเภท {@code Rune} ที่ตัวละครสวมใส่อยู่ในปัจจุบัน
+     *
+     * @requires -
+     * @return ออบเจกต์ {@code Rune} ที่สวมใส่อยู่ หรือ {@code null} หากไม่ได้สวมใส่ {@code Rune}
+     */
     private Rune findEquippedRune() {
         for (Accessory item : Acc) {
             if (item instanceof Rune r) {
@@ -174,6 +331,18 @@ class Character {
         return null;
     }
 
+    /**
+     * รับรางวัล (Coin, Gem, EXP และ Rune หายากหากมี) จากมอนสเตอร์ที่ถูกกำจัดแล้ว
+     * หากดรอป Rune และตัวละครสวมใส่ Rune อยู่แล้ว จะรับอินพุต (y/n) เพื่อตัดสินใจเปลี่ยนของ
+     *
+     * @param defeated มอนสเตอร์ที่ต้องการรับรางวัล
+     * @requires {@code defeated != null && defeated.isDead()}
+     * @effects เพิ่ม {@code this.Coin} ตาม {@code defeated.dropCoins()},
+     *          เพิ่ม {@code this.Gem} ตาม {@code defeated.dropGems()},
+     *          เรียก {@code gainExp(defeated.dropExp())} เพื่อเพิ่ม EXP และตรวจสอบการอัปเลเวล,
+     *          และหาก {@code defeated.dropRune() != null} อาจเปลี่ยนแปลงรายการ Rune ใน {@code this.Acc}
+     *          ขึ้นอยู่กับสถานะปัจจุบันและการตัดสินใจของผู้ใช้
+     */
     public void claimRewards(Monster defeated) {
         if (defeated == null || !defeated.isDead()) {
             return;
@@ -214,6 +383,16 @@ class Character {
         }
     }
 
+    /**
+     * เพิ่มค่าประสบการณ์ (EXP) ให้ตัวละคร และทำการอัปเลเวลซ้ำๆ จนกว่า EXP ที่เหลือจะน้อยกว่าเกณฑ์ของเลเวลปัจจุบัน
+     *
+     * @param amount จำนวน EXP ที่ต้องการเพิ่ม
+     * @requires {@code amount > 0}
+     * @effects เพิ่ม {@code this.Exp} ขึ้น {@code amount};
+     *          สำหรับทุกรอบที่ {@code this.Exp >= this.Level * 100.0} จะหัก EXP ตามเกณฑ์,
+     *          เพิ่ม {@code this.Level} ขึ้น 1, เพิ่มค่าสถานะ ({@code maxHp +20}, {@code maxMana +10},
+     *          {@code Atk +5}, {@code Def +3}), และฟื้นฟู {@code HP} กับ {@code Mana} ให้เต็ม
+     */
     public void gainExp(double amount) {
         if (amount <= 0) return;
         this.Exp += amount;
@@ -232,16 +411,39 @@ class Character {
         }
     }
 
+    /**
+     * ตรวจสอบว่าตัวละครตายแล้วหรือไม่
+     *
+     * @requires -
+     * @return {@code true} หาก {@code this.HP <= 0}, มิฉะนั้นคืนค่า {@code false}
+     */
     public boolean isDead() {
         return this.HP <= 0;
     }
 
+    /**
+     * หักพลังชีวิตของตัวละครจากความเสียหายที่ได้รับ หลังหักลบค่าพลังป้องกันรวม ({@code getTotalDef()})
+     *
+     * @param rawDamage ค่าความเสียหายดิบก่อนหักลบพลังป้องกัน
+     * @requires {@code rawDamage >= 0}
+     * @effects ลดค่า {@code this.HP} ลงเท่ากับ {@code max(1.0, rawDamage - getTotalDef())}
+     *          โดยไม่ให้ {@code this.HP} ต่ำกว่า {@code 0.0} และแสดงข้อความความเสียหายทางหน้าจอ
+     */
     public void takeDamage(double rawDamage) {
         double finalDamage = Math.max(1.0, rawDamage - getTotalDef());
         this.HP = Math.max(0.0, this.HP - finalDamage);
         IO.println(this.name + " took " + finalDamage + " dmg! (HP: " + this.HP + "/" + this.maxHp + ")");
     }
 
+    /**
+     * ฟื้นคืนชีพตัวละครที่ตายแล้วโดยหักเหรียญตามสูตร {@code respawnCost * this.Level}
+     *
+     * @requires ตัวละครอยู่ในสถานะตาย ({@code this.HP <= 0}) และมีเหรียญเพียงพอ ({@code this.Coin >= respawnCost * this.Level})
+     * @effects หากฟื้นคืนชีพสำเร็จ จะหัก {@code this.Coin} ลงเท่ากับ {@code respawnCost * this.Level},
+     *          ตั้งค่า {@code this.HP = this.maxHp} และ {@code this.Mana = getTotalMaxMana()};
+     *          มิฉะนั้นจะไม่เปลี่ยนแปลงสถานะของตัวละคร
+     * @return {@code true} หากฟื้นคืนชีพสำเร็จ, {@code false} หากตัวละครยังไม่ตายหรือมีเหรียญไม่เพียงพอ
+     */
     public boolean respawn() {
         if (!isDead()) {
             IO.println(name + " is still alive! No need to respawn.");
@@ -261,6 +463,17 @@ class Character {
         return true;
     }
 
+    /**
+     * ดำเนินการต่อสู้แบบผลัดกันโจมตีระหว่างตัวละครกับมอนสเตอร์จนกว่าฝ่ายใดฝ่ายหนึ่งจะตาย
+     *
+     * @param monster มอนสเตอร์คู่ต่อสู้
+     * @requires {@code monster != null && !monster.isDead()}
+     * @effects หากตัวละครตายอยู่จะพยายามเรียก {@code respawn()} ก่อนเริ่มสู้ (หากล้มเหลวจะยกเลิก);
+     *          เพิ่ม {@code monster} เข้า {@code this.monsterList} หากยังไม่มี;
+     *          ผลัดกันลด {@code HP} ของทั้งสองฝ่ายจนฝ่ายใดฝ่ายหนึ่งตาย;
+     *          หาก {@code monster} ตาย จะเรียก {@code claimRewards(monster)} และลบออกจาก {@code this.monsterList};
+     *          หากตัวละครตาย จะพยายามเรียก {@code respawn()} แล้วจบการต่อสู้ทันที
+     */
     public void battlesWith(Monster monster) {
         if (monster == null) {
             IO.println("No monster to battles with!!");
@@ -308,7 +521,23 @@ class Character {
 }
 //---------------------------------------------//
 interface Jobs{
+    /**
+     * กำหนดค่าสถานะพื้นฐานให้กับตัวละครตามอาชีพ
+     *
+     * @param character ตัวละครที่ต้องการกำหนดค่าสถานะ
+     * @requires {@code character != null}
+     * @effects แก้ไขค่าสถานะพื้นฐาน ({@code maxHp}, {@code maxMana}, {@code Atk}, {@code Def}, {@code Speed})
+     *          ของ {@code character} รวมถึงฟื้นฟู {@code HP} และ {@code Mana} ให้เต็ม
+     */
     void setStats(Character character);
+
+    /**
+     * สร้างและคืนค่ารายการสกิลเริ่มต้นประจำอาชีพ
+     *
+     * @requires -
+     * @effects ไม่เปลี่ยนแปลงสถานะของออบเจกต์อาชีพ
+     * @return {@code List<Skill>} ใหม่ที่บรรจุสกิลเริ่มต้นของอาชีพนั้น
+     */
     List<Skill> setSkills();
 }
 class Mage implements Jobs{
@@ -392,10 +621,26 @@ class Skill{
     double power;
     double cost;
 
+    /**
+     * คืนค่าชื่อของสกิล
+     *
+     * @requires -
+     * @return ค่า {@code this.skillName}
+     */
     String getSkillName() {
         return skillName;
     }
 
+    /**
+     * สร้างสกิลใหม่
+     *
+     * @param skillName ชื่อของสกิล
+     * @param type ประเภทของสกิล ({@code DAMAGE}, {@code HEAL}, {@code SHIELD})
+     * @param power ความแรงหรือผลของสกิล
+     * @param cost มานาที่ต้องใช้ในการร่ายสกิล
+     * @requires {@code skillName != null && type != null && power >= 0 && cost >= 0}
+     * @effects กำหนดค่าเริ่มต้นให้กับฟิลด์ {@code skillName}, {@code type}, {@code power}, และ {@code cost}
+     */
     public Skill(String skillName, SkillType type, double power, double cost){ // construct a SKILL
         this.skillName = skillName;
         this.type = type;
@@ -403,6 +648,21 @@ class Skill{
         this.cost = cost;
     }
 
+    /**
+     * ใช้งานสกิลโดยผู้ร่าย ({@code caster}) ตามประเภทของสกิล ({@code DAMAGE}, {@code HEAL}, {@code SHIELD})
+     *
+     * @param caster ตัวละครที่เป็นผู้ใช้สกิล
+     * @param targetIndex ตำแหน่ง (index) ของมอนสเตอร์เป้าหมายใน {@code caster.monsterList} (ใช้เฉพาะกรณี {@code DAMAGE})
+     * @requires {@code caster != null}, ตัวละครยังมีชีวิต ({@code !caster.isDead()}),
+     *           และมีมานาเพียงพอ ({@code caster.Mana >= this.cost});
+     *           สำหรับสกิลประเภท {@code DAMAGE} ต้องมี {@code 0 <= targetIndex < caster.monsterList.size()}
+     * @effects ลด {@code caster.Mana} ลงเท่ากับ {@code this.cost};
+     *          - กรณี {@code DAMAGE}: สร้างความเสียหาย {@code caster.getTotalAtk() + this.power} ให้เป้าหมายที่ {@code targetIndex}
+     *            และหากเป้าหมายตายจะเรียก {@code caster.claimRewards(target)} แล้วลบออกจาก {@code caster.monsterList}
+     *          - กรณี {@code HEAL}: เพิ่ม {@code caster.HP} ขึ้น {@code this.power} โดยไม่เกิน {@code caster.maxHp}
+     *          - กรณี {@code SHIELD}: เพิ่ม {@code caster.Def} ขึ้น {@code this.power}
+     *          (หาก {@code caster.isDead()} จะพยายามเรียก {@code caster.respawn()} และไม่ร่ายสกิลในรอบนี้)
+     */
     public void use(Character caster, int targetIndex) {
         if (caster == null) {
             return;
@@ -469,23 +729,80 @@ enum MaterialTier {
         this.multiplier = multiplier;
     }
 
+    /**
+     * คืนค่าชื่อระดับวัสดุ
+     *
+     * @requires -
+     * @return ค่า {@code this.label}
+     */
     public String getLabel() {
         return label;
     }
 
+    /**
+     * คืนค่าตัวคูณความแรงตามระดับวัสดุ
+     *
+     * @requires -
+     * @return ค่า {@code this.multiplier}
+     */
     public double getMultiplier() {
         return multiplier;
     }
 }
 
 interface Accessory{
-        String getName();
-        double getBonusAtk();
-        double getBonusDef();
-        double getBonusSpeed();
-        double getBonusMana();
-        int getLevel();
-        void enchantAccessory(Character character);
+    /**
+     * คืนค่าชื่อเครื่องประดับพร้อมระดับการตีบวก โดยเริ่มที่ 1
+     * @requires -
+     * @return ชื่อเครื่องประดับในรูปแบบ {@code "<Tier> <Type> +<level>"}
+     */
+    String getName();
+
+    /**
+     * คืนค่าโบนัสพลังโจมตีจากเครื่องประดับ
+     * @requires -
+     * @return ค่าโบนัสพลังโจมตี (เป็น {@code 0} หากเครื่องประดับประเภทนี้ไม่เพิ่ม ATK)
+     */
+    double getBonusAtk();
+
+    /**
+     * คืนค่าโบนัสพลังป้องกันจากเครื่องประดับ
+     * @requires -
+     * @return ค่าโบนัสพลังป้องกัน (เป็น {@code 0} หากเครื่องประดับประเภทนี้ไม่เพิ่ม DEF)
+     */
+    double getBonusDef();
+
+    /**
+     * คืนค่าโบนัสความเร็วจากเครื่องประดับ
+     * @requires -
+     * @return ค่าโบนัสความเร็ว (เป็น {@code 0} หากเครื่องประดับประเภทนี้ไม่เพิ่ม Speed)
+     */
+    double getBonusSpeed();
+
+    /**
+     * คืนค่าโบนัสมานาสูงสุดจากเครื่องประดับ
+     * @requires -
+     * @return ค่าโบนัสมานาสูงสุด (เป็น {@code 0} หากเครื่องประดับประเภทนี้ไม่เพิ่ม Mana)
+     */
+    double getBonusMana();
+
+    /**
+     * คืนค่าระดับการตีบวกปัจจุบันของเครื่องประดับ
+     * @requires -
+     * @return ค่า {@code level} ปัจจุบัน (1–5)
+     */
+    int getLevel();
+
+    /**
+     * ตีบวกเครื่องประดับโดยใช้เหรียญและอัญมณีของตัวละคร
+     *
+     * @param character ตัวละครผู้จ่ายวัตถุดิบในการตีบวก
+     * @requires {@code character != null}, {@code this.getLevel() < 5},
+     *           และ {@code character} มี {@code Coin} และ {@code Gem} เพียงพอ
+     * @effects หากตรงเงื่อนไข จะหัก {@code Coin} และ {@code Gem} ของ {@code character};
+     *          สุ่มโอกาสสำเร็จตาม {@code getSuccessRate()} หากสำเร็จจะเพิ่ม {@code level} ขึ้น 1
+     */
+    void enchantAccessory(Character character);
 }
 class Ring implements Accessory{
     private double atk;
@@ -513,6 +830,13 @@ class Ring implements Accessory{
     public static Ring diamondRing() {
         return new Ring(MaterialTier.DIAMOND, 30.0, 17.0);
     }
+
+    /**
+     * คำนวณเปอร์เซ็นต์โอกาสสำเร็จในการตีบวกเครื่องประดับครั้งถัดไปตามระดับเลเวลและวัสดุ
+     *
+     * @requires -
+     * @return อัตราความสำเร็จเป็นเปอร์เซ็นต์ (ไม่ต่ำกว่า {@code 15.0})
+     */
     public double getSuccessRate() {
         double rate = 100.0 - ((level - 1) * 15.0);
         if (tier == MaterialTier.IRON) {
@@ -587,6 +911,12 @@ class Boots implements Accessory {
 
     public static Boots diamondBoots() { return new Boots(MaterialTier.DIAMOND, 20.0); }
 
+    /**
+     * คำนวณเปอร์เซ็นต์โอกาสสำเร็จในการตีบวกเครื่องประดับครั้งถัดไปตามระดับเลเวลและระดับวัสดุ
+     *
+     * @requires -
+     * @return อัตราความสำเร็จเป็นเปอร์เซ็นต์ (ไม่ต่ำกว่า {@code 15.0})
+     */
     public double getSuccessRate() {
         double rate = 100.0 - ((level - 1) * 15.0);
         if (tier == MaterialTier.IRON) {
@@ -659,6 +989,12 @@ class Rune implements Accessory {
 
     public static Rune diamondRune() { return new Rune(MaterialTier.DIAMOND, 20.0); }
 
+    /**
+     * คำนวณเปอร์เซ็นต์โอกาสสำเร็จในการตีบวกเครื่องประดับครั้งถัดไปตามระดับเลเวลและวัสดุ
+     *
+     * @requires -
+     * @return อัตราความสำเร็จเป็นเปอร์เซ็นต์ (ไม่ต่ำกว่า {@code 15.0})
+     */
     public double getSuccessRate() {
         double rate = 100.0 - ((level - 1) * 15.0);
         if (tier == MaterialTier.IRON) {
@@ -713,18 +1049,88 @@ class Rune implements Accessory {
 }
 //--------------------Monster-------------------------//
 interface Monster {
+
+    /**
+     * คืนค่าชื่อมอนสเตอร์พร้อมระดับเลเวล
+     * @requires -
+     * @return ชื่อมอนสเตอร์ในรูปแบบ {@code "<name> (Lv.<level>)"}
+     */
     String getName();
+
+    /**
+     * คืนค่าพลังชีวิตปัจจุบันของมอนสเตอร์
+     * @requires -
+     * @return ค่า {@code hp} ปัจจุบัน
+     */
     double getHp();
+
+    /**
+     * คืนค่าพลังโจมตีของมอนสเตอร์
+     * @requires -
+     * @return ค่า {@code atk}
+     */
     double getAtk();
+
+    /**
+     * คืนค่าพลังป้องกันของมอนสเตอร์
+     * @requires -
+     * @return ค่า {@code def}
+     */
     double getDef();
+
+    /**
+     * คืนค่าระดับเลเวลของมอนสเตอร์
+     * @requires -
+     * @return ค่า {@code level}
+     */
     int getLevel();
+
+    /**
+     * หักพลังชีวิตของมอนสเตอร์จากความเสียหายที่ได้รับหลังหักลบพลังป้องกัน
+     *
+     * @param rawDamage ค่าความเสียหายดิบก่อนหักลบพลังป้องกัน
+     * @requires {@code rawDamage >= 0}
+     * @effects ลดค่า {@code hp} ลงเท่ากับ {@code max(1.0, rawDamage - def)} โดยไม่ให้ต่ำกว่า {@code 0.0}
+     *          และแสดงข้อความความเสียหายทางหน้าจอ
+     */
     void takeDamage(double rawDamage);
+
+    /**
+     * ตรวจสอบว่ามอนสเตอร์ตายแล้วหรือไม่
+     * @requires -
+     * @return {@code true} หาก {@code hp <= 0}, มิฉะนั้นคืนค่า {@code false}
+     */
     boolean isDead();
+
+    /**
+     * คืนค่าจำนวนเหรียญที่มอนสเตอร์ดรอปเมื่อถูกกำจัด
+     * @requires -
+     * @return จำนวนเหรียญ ({@code Coin})
+     */
     double dropCoins();
+
+    /**
+     * คืนค่าจำนวนอัญมณีที่มอนสเตอร์ดรอปเมื่อถูกกำจัด
+     * @requires -
+     * @effects ไม่เปลี่ยนแปลงสถานะภายใน
+     * @return จำนวนอัญมณี ({@code Gem})
+     */
     double dropGems();
+
+    /**
+     * คืนค่าประสบการณ์ที่มอนสเตอร์ดรอปเมื่อถูกกำจัด
+     * @requires -
+     * @return จำนวนประสบการณ์ ({@code EXP})
+     */
     double dropExp();
+
+    /**
+     * สุ่มดรอปรูนหายากเมื่อมอนสเตอร์ถูกกำจัด (มอนสเตอร์ทั่วไปไม่ดรอปรูน)
+     * @requires -
+     * @return {@code Rune} ที่ดรอป หรือ {@code null} หากไม่ดรอป
+     */
     default Rune dropRune() {
-        return null; // Slime not Dropping Rune
+        return null;
     }
 }
 
@@ -736,10 +1142,35 @@ interface Monster {
         private final double def;
         private final int level;
 
+        /**
+         * สร้างมอนสเตอร์ {@code Slime} ใหม่ โดยปรับค่าสถานะตามระดับเลเวล
+         * (ใช้ชื่อเริ่มต้นเป็น {@code "Slime"})
+         *
+         * @param baseHp ค่าพลังชีวิตฐานก่อนคูณสเกลเลเวล
+         * @param baseAtk ค่าพลังโจมตีฐานก่อนคูณสเกลเลเวล
+         * @param baseDef ค่าพลังป้องกันฐานก่อนคูณสเกลเลเวล
+         * @param level ระดับเลเวลของมอนสเตอร์ (หากน้อยกว่า 1 จะถูกปรับเป็น 1)
+         * @requires {@code baseHp > 0 && baseAtk >= 0 && baseDef >= 0}
+         * @effects เรียก {@code this("Slime", baseHp, baseAtk, baseDef, level)} เพื่อกำหนดค่าเริ่มต้น
+         */
         public Slime(double baseHp, double baseAtk, double baseDef, int level) {
             this("Slime", baseHp, baseAtk, baseDef, level);
         }
 
+        /**
+         * สร้างมอนสเตอร์ในตระกูลสไลม์พร้อมกำหนดชื่อเองและปรับค่าสถานะตามสเกลเลเวล
+         * (สำหรับให้คลาส KingSlime เรียกใช้เพื่อป้องกันการคูณสเกลเลเวลซ้ำซ้อน)
+         *
+         * @param name ชื่อของมอนสเตอร์
+         * @param baseHp ค่าพลังชีวิตฐานก่อนคูณสเกลเลเวล
+         * @param baseAtk ค่าพลังโจมตีฐานก่อนคูณสเกลเลเวล
+         * @param baseDef ค่าพลังป้องกันฐานก่อนคูณสเกลเลเวล
+         * @param level ระดับเลเวลของมอนสเตอร์ (หากน้อยกว่า 1 จะถูกปรับเป็น 1)
+         * @requires {@code name != null && !name.isBlank() && baseHp > 0 && baseAtk >= 0 && baseDef >= 0}
+         * @effects กำหนด {@code this.name = name}, {@code this.level = max(1, level)},
+         *          คำนวณ {@code scale = 1.0 + (this.level - 1) * 0.25},
+         *          และตั้งค่า {@code maxHp}, {@code hp}, {@code atk}, {@code def} ตามค่าฐานคูณด้วย {@code scale}
+         */
         protected Slime(String name, double baseHp, double baseAtk, double baseDef, int level) {
             double scale = 1.0 + (Math.max(1, level) - 1) * 0.25;
             this.name = name;
@@ -773,10 +1204,29 @@ interface Monster {
         private static final int MinionCount = 4;
         private boolean hasDuplicated = false;
 
+        /**
+         * สร้างบอส {@code KingSlime} ใหม่ โดยใช้ชื่อ {@code "King Slime"}
+         * และส่งค่าฐานไปยัง {@code Slime} เพื่อปรับสเกลเลเวลเพียงครั้งเดียว
+         *
+         * @param baseHp ค่าพลังชีวิตฐานก่อนคูณสเกลเลเวล
+         * @param baseAtk ค่าพลังโจมตีฐานก่อนคูณสเกลเลเวล
+         * @param baseDef ค่าพลังป้องกันฐานก่อนคูณสเกลเลเวล
+         * @param level ระดับเลเวลของบอส (หากน้อยกว่า 1 จะถูกปรับเป็น 1)
+         * @requires {@code baseHp > 0 && baseAtk >= 0 && baseDef >= 0}
+         * @effects เรียก {@code super("King Slime", baseHp, baseAtk, baseDef, level)} เพื่อกำหนดค่าเริ่มต้น
+         */
         public KingSlime(double baseHp, double baseAtk, double baseDef, int level) {
             super("King Slime", baseHp, baseAtk, baseDef, level);
         }
 
+        /**
+         * แยกร่างเพื่อสร้างลูกน้อง {@code Slime} จำนวน {@code MinionCount} (4 ตัว) โดยทำงานได้เพียงครั้งเดียวต่อตัว
+         *
+         * @requires {@code !isDead() && !this.hasDuplicated}
+         * @effects หากตรงเงื่อนไข จะตั้งค่า {@code this.hasDuplicated = true} และแสดงข้อความแจ้งเตือนการแยกร่าง
+         * @return {@code List<Slime>} ที่บรรจุลูกน้อง {@code Slime} จำนวน 4 ตัว (เลเวล {@code max(1, getLevel() - 1)})
+         *         หากแยกร่างสำเร็จ; หรือคืนค่า {@code List.of()} (ลิสต์ว่างแบบแก้ไขไม่ได้) หากตายแล้วหรือเคยแยกร่างไปแล้ว
+         */
         public List<Slime> duplication() {
             if (isDead() || this.hasDuplicated) {
                 return List.of();
@@ -793,6 +1243,15 @@ interface Monster {
         @Override public double dropCoins() { return super.dropCoins() * 5.0; }
         @Override public double dropGems() { return 10.0 * getLevel(); }
         @Override public double dropExp() { return super.dropExp() * 4.0; }
+
+        /**
+         * สุ่มดรอปรูนหายากเมื่อ {@code KingSlime} ถูกกำจัดแล้ว
+         *
+         * @requires {@code isDead()} (บอสต้องตายแล้วจึงจะสุ่มดรอปได้)
+         * @effects ไม่เปลี่ยนแปลงสถานะภายในของ {@code KingSlime}
+         * @return {@code Rune.diamondRune()} (โอกาส 10%), {@code Rune.goldRune()} (โอกาส 30%),
+         *         หรือ {@code null} (โอกาส 60% รวมถึงกรณีที่เรียกใช้ขณะ {@code !isDead()})
+         */
         @Override public Rune dropRune() {
             if (!isDead()) {
                 return null;
