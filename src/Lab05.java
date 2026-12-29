@@ -1264,5 +1264,3 @@ interface Monster {
             return null;                   // 60% nothing drop
         }
     }
-
-
