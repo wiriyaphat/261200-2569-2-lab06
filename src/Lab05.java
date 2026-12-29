@@ -535,7 +535,6 @@ interface Jobs{
      * สร้างและคืนค่ารายการสกิลเริ่มต้นประจำอาชีพ
      *
      * @requires -
-     * @effects ไม่เปลี่ยนแปลงสถานะของออบเจกต์อาชีพ
      * @return {@code List<Skill>} ใหม่ที่บรรจุสกิลเริ่มต้นของอาชีพนั้น
      */
     List<Skill> setSkills();
@@ -1112,7 +1111,6 @@ interface Monster {
     /**
      * คืนค่าจำนวนอัญมณีที่มอนสเตอร์ดรอปเมื่อถูกกำจัด
      * @requires -
-     * @effects ไม่เปลี่ยนแปลงสถานะภายใน
      * @return จำนวนอัญมณี ({@code Gem})
      */
     double dropGems();
